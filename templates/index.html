@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Lista de válvulas</h2>
+
+{% if valves %}
+<table>
+  <thead>
+    <tr>
+      <th>Código</th>
+      <th>Tipo</th>
+      <th>Fabricante</th>
+      <th>DN</th>
+      <th>Classe de pressão</th>
+      <th>Última inspeção</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for valve in valves %}
+    <tr class="{% if valve.overdue %}overdue{% endif %}">
+      <td>{{ valve.code }}</td>
+      <td>{{ valve.valve_type }}</td>
+      <td>{{ valve.manufacturer }}</td>
+      <td>{{ valve.dn }}</td>
+      <td>{{ valve.pressure_class }}</td>
+      <td>{{ valve.last_inspection_date }}</td>
+      <td>
+        {% if valve.overdue %}
+        <strong class="warning">Inspeção vencida</strong>
+        {% else %}
+        Em dia
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Nenhuma válvula cadastrada ainda.</p>
+{% endif %}
+{% endblock %}

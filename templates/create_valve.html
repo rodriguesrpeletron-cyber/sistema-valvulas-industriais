@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Cadastro de válvula</h2>
+<form method="post">
+  <label for="code">Código da válvula</label>
+  <input type="text" id="code" name="code" required />
+
+  <label for="valve_type">Tipo de válvula</label>
+  <input type="text" id="valve_type" name="valve_type" required />
+
+  <label for="manufacturer">Fabricante</label>
+  <input type="text" id="manufacturer" name="manufacturer" required />
+
+  <label for="dn">Diâmetro (DN)</label>
+  <input type="text" id="dn" name="dn" required />
+
+  <label for="pressure_class">Classe de pressão</label>
+  <input type="text" id="pressure_class" name="pressure_class" required />
+
+  <label for="last_inspection_date">Data da última inspeção</label>
+  <input type="date" id="last_inspection_date" name="last_inspection_date" required />
+
+  <button type="submit">Salvar válvula</button>
+</form>
+{% endblock %}

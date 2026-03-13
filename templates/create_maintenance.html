@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Registro de manutenção</h2>
+<form method="post">
+  <label for="valve_id">Válvula</label>
+  <select id="valve_id" name="valve_id" required>
+    <option value="" selected disabled>Selecione</option>
+    {% for valve in valves %}
+    <option value="{{ valve.id }}">{{ valve.code }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="maintenance_date">Data da manutenção</label>
+  <input type="date" id="maintenance_date" name="maintenance_date" required />
+
+  <label for="service_type">Tipo de serviço</label>
+  <input type="text" id="service_type" name="service_type" required />
+
+  <label for="observations">Observações</label>
+  <textarea id="observations" name="observations" rows="4"></textarea>
+
+  <button type="submit">Registrar manutenção</button>
+</form>
+{% endblock %}
